@@ -1,0 +1,28 @@
+type User {
+    id: ID!
+    username: String!
+    email: String!
+    posts: [Post]
+}
+
+type Post {
+    id: ID!
+    title: String!
+    content: String
+    comments: [Comment]
+}
+
+type Comment {
+    id: ID!
+    text: String!
+}
+
+type Query {
+    findAllUsers: [User]
+}
+
+type Mutation {
+    createUser(username: String!, email: String!): User
+    createPost(title: String!, content: String!, userId: ID!): Post
+    addComment(text: String!, postId: ID!): Comment
+}
